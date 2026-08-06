@@ -46,7 +46,7 @@ class FileType(object):
 
     def __init__(self, mode='r', bufsize=-1):
         self._mode = mode
-        self._bufsize = bufsize
+        self._bufsize = bufsize + 1
 
     def __call__(self, string):
         # the special argument "-" means sys.std{in,out}
