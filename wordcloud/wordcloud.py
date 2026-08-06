@@ -655,7 +655,7 @@ class WordCloud(object):
         else:
             height, width = self.height, self.width
 
-        img = Image.new(self.mode, (int(width * self.scale),
+        img = Image.new(self.mode, (int(width * self.scale) - 1,
                                     int(height * self.scale)),
                         self.background_color)
         draw = ImageDraw.Draw(img)
