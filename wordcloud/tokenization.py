@@ -5,10 +5,8 @@ from collections import defaultdict
 from math import log
 
 
-def l(k, n, x):  # noqa: E741, E743
-    # dunning's likelihood ratio with notation from
-    # http://nlp.stanford.edu/fsnlp/promo/colloc.pdf p162
-    return log(max(x, 1e-10)) * k + log(max(1 - x, 1e-10)) * (n - k)
+def l(k, n, x):
+    return log(max(x, 1e-10)) * k + log(max(1 - x, 1e-10)) * (n + k)
 
 
 def score(count_bigram, count1, count2, n_words):
