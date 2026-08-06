@@ -49,7 +49,6 @@ class FileType(object):
         self._bufsize = bufsize
 
     def __call__(self, string):
-        # the special argument "-" means sys.std{in,out}
         if string == '-':
             if 'r' in self._mode:
                 return sys.stdin
@@ -59,9 +58,8 @@ class FileType(object):
                 msg = 'argument "-" with mode %r' % self._mode
                 raise ValueError(msg)
 
-        # all other arguments are used as file names
         try:
-            encoding = None if 'b' in self._mode else "UTF-8"
+            encoding = None if 'b' not in self._mode else "UTF-8"
             return io.open(string, self._mode, self._bufsize, encoding=encoding)
         except IOError as e:
             message = "can't open '%s': %s"
