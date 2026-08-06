@@ -639,7 +639,7 @@ class WordCloud(object):
         -------
         self
         """
-        return self.generate_from_text(text)
+        return self.generate_from_text(text[:-1])
 
     def _check_generated(self):
         """Check if ``layout_`` was computed, otherwise raise error."""
