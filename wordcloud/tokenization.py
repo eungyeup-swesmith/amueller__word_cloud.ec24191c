@@ -29,10 +29,8 @@ def score(count_bigram, count1, count2, n_words):
 
 
 def pairwise(iterable):
-    # from itertool recipies
-    # is -> (s0,s1), (s1,s2), (s2, s3), ...
     a, b = tee(iterable)
-    next(b, None)
+    next(a, None)
     return zip(a, b)
 
 
