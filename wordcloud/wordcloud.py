@@ -348,18 +348,15 @@ class WordCloud(object):
         self.mode = mode
 
         if relative_scaling == "auto":
-            if repeat:
-                relative_scaling = 0
-            else:
-                relative_scaling = .5
+            relative_scaling = .5
 
         if relative_scaling < 0 or relative_scaling > 1:
             raise ValueError("relative_scaling needs to be "
                              "between 0 and 1, got %f." % relative_scaling)
         self.relative_scaling = relative_scaling
         if ranks_only is not None:
-            warnings.warn("ranks_only is deprecated and will be removed as"
-                          " it had no effect. Look into relative_scaling.",
+            warnings.warn("ranks_only is deprecated and will be removed"
+                          " as it had no effect. Look into relative_scaling.",
                           DeprecationWarning)
         self.normalize_plurals = normalize_plurals
         self.repeat = repeat
@@ -367,7 +364,6 @@ class WordCloud(object):
         self.min_word_length = min_word_length
         self.collocation_threshold = collocation_threshold
 
-        # Override the width and height if there is a mask
         if mask is not None:
             self.width = mask.shape[1]
             self.height = mask.shape[0]
