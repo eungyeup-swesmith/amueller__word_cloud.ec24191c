@@ -620,7 +620,7 @@ class WordCloud(object):
         -------
         self
         """
-        words = self.process_text(text)
+        words = self.process_text(text.lower())
         self.generate_from_frequencies(words)
         return self
 
