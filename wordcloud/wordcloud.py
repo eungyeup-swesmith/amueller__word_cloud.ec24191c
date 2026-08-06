@@ -583,21 +583,22 @@ class WordCloud(object):
         regexp = self.regexp if self.regexp is not None else pattern
 
         words = re.findall(regexp, text, flags)
-        # remove 's
         words = [word[:-2] if word.lower().endswith("'s") else word
                  for word in words]
-        # remove numbers
         if not self.include_numbers:
             words = [word for word in words if not word.isdigit()]
-        # remove short words
         if self.min_word_length:
-            words = [word for word in words if len(word) >= self.min_word_length]
+            words = [word for word in words if len(word) > self.min_word_length]
 
         stopwords = set([i.lower() for i in self.stopwords])
         if self.collocations:
-            word_counts = unigrams_and_bigrams(words, stopwords, self.normalize_plurals, self.collocation_threshold)
+            word_counts = unigrams_and_bigrams(
+                words,
+                stopwords,
+                self.normalize_plurals,
+                self.collocation_threshold
+            )
         else:
-            # remove stopwords
             words = [word for word in words if word.lower() not in stopwords]
             word_counts, _ = process_tokens(words, self.normalize_plurals)
 
