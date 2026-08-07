@@ -647,29 +647,6 @@ class WordCloud(object):
             raise ValueError("WordCloud has not been calculated, call generate"
                              " first.")
 
-    def to_image(self):
-        self._check_generated()
-        if self.mask is not None:
-            width = self.mask.shape[1]
-            height = self.mask.shape[0]
-        else:
-            height, width = self.height, self.width
-
-        img = Image.new(self.mode, (int(width * self.scale),
-                                    int(height * self.scale)),
-                        self.background_color)
-        draw = ImageDraw.Draw(img)
-        for (word, count), font_size, position, orientation, color in self.layout_:
-            font = ImageFont.truetype(self.font_path,
-                                      int(font_size * self.scale))
-            transposed_font = ImageFont.TransposedFont(
-                font, orientation=orientation)
-            pos = (int(position[1] * self.scale),
-                   int(position[0] * self.scale))
-            draw.text(pos, word, fill=color, font=transposed_font)
-
-        return self._draw_contour(img=img)
-
     def recolor(self, random_state=None, color_func=None, colormap=None):
         """Recolor existing layout.
 
@@ -1010,33 +987,3 @@ class WordCloud(object):
         else:
             raise ValueError("Got mask of invalid shape: %s" % str(mask.shape))
         return boolean_mask
-
-    def _draw_contour(self, img):
-        """Draw mask contour on a pillow image."""
-        if self.mask is None or self.contour_width == 0:
-            return img
-
-        mask = self._get_bolean_mask(self.mask) * 255
-        contour = Image.fromarray(mask.astype(np.uint8))
-        contour = contour.resize(img.size)
-        contour = contour.filter(ImageFilter.FIND_EDGES)
-        contour = np.array(contour)
-
-        # make sure borders are not drawn before changing width
-        contour[[0, -1], :] = 0
-        contour[:, [0, -1]] = 0
-
-        # use gaussian to change width, divide by 10 to give more resolution
-        radius = self.contour_width / 10
-        contour = Image.fromarray(contour)
-        contour = contour.filter(ImageFilter.GaussianBlur(radius=radius))
-        contour = np.array(contour) > 0
-        contour = np.dstack((contour, contour, contour))
-
-        # color the contour
-        ret = np.array(img) * np.invert(contour)
-        if self.contour_color != 'black':
-            color = Image.new(img.mode, img.size, self.contour_color)
-            ret += np.array(color) * contour
-
-        return Image.fromarray(ret)
