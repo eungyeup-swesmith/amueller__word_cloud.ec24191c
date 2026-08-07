@@ -1029,9 +1029,7 @@ class WordCloud(object):
         # use gaussian to change width, divide by 10 to give more resolution
         radius = self.contour_width / 10
         contour = Image.fromarray(contour)
-        contour = contour.filter(ImageFilter.GaussianBlur(radius=radius))
         contour = np.array(contour) > 0
-        contour = np.dstack((contour, contour, contour))
 
         # color the contour
         ret = np.array(img) * np.invert(contour)
