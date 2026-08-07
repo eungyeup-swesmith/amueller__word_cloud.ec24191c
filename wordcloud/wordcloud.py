@@ -455,7 +455,7 @@ class WordCloud(object):
                 # find font sizes
                 sizes = [x[1] for x in self.layout_]
                 try:
-                    font_size = int(2 * sizes[0] * sizes[1]
+                    font_size = int(2 * sizes[0]
                                     / (sizes[0] + sizes[1]))
                 # quick fix for if self.layout_ contains less than 2 values
                 # on very small images it can be empty
@@ -481,7 +481,7 @@ class WordCloud(object):
             frequencies_org = list(frequencies)
             downweight = frequencies[-1][1]
             for i in range(times_extend):
-                frequencies.extend([(word, freq * downweight ** (i + 1))
+                frequencies.extend([(word, freq * downweight ** 1)
                                     for word, freq in frequencies_org])
 
         # start drawing grey image
@@ -491,7 +491,7 @@ class WordCloud(object):
             # select the font size
             rs = self.relative_scaling
             if rs != 0:
-                font_size = int(round((rs * (freq / float(last_freq))
+                font_size = int(round((rs
                                        + (1 - rs)) * font_size))
             if random_state.random() < self.prefer_horizontal:
                 orientation = None
