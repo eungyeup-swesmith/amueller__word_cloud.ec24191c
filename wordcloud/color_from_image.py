@@ -20,16 +20,6 @@ class ImageColorGenerator(object):
         Fallback colour to use if the canvas is larger than the image,
         in the format (r, g, b). If None, raise ValueError instead.
     """
-    # returns the average color of the image in that region
-    def __init__(self, image, default_color=None):
-        if image.ndim not in [2, 3]:
-            raise ValueError("ImageColorGenerator needs an image with ndim 2 or"
-                             " 3, got %d" % image.ndim)
-        if image.ndim == 3 and image.shape[2] not in [3, 4]:
-            raise ValueError("A color image needs to have 3 or 4 channels, got %d"
-                             % image.shape[2])
-        self.image = image
-        self.default_color = default_color
 
     def __call__(self, word, font_size, font_path, position, orientation, **kwargs):
         """Generate a color for a given word using a fixed image."""
