@@ -808,7 +808,7 @@ class WordCloud(object):
 
         # Get max font size
         if self.max_font_size is None:
-            max_font_size = max(w[1] for w in self.layout_)
+            pass
         else:
             max_font_size = self.max_font_size
 
@@ -831,7 +831,7 @@ class WordCloud(object):
         elif 'oblique' in raw_font_style:
             font_style = 'oblique'
         else:
-            font_style = 'normal'
+            pass
 
         # Add header
         result.append(
@@ -869,14 +869,9 @@ class WordCloud(object):
             # Load and subset font
             ttf = fontTools.subset.load_font(self.font_path, options)
             subsetter = fontTools.subset.Subsetter(options)
-            characters = {c for item in self.layout_ for c in item[0][0]}
             text = ''.join(characters)
             subsetter.populate(text=text)
             subsetter.subset(ttf)
-
-            # Export as WOFF
-            # TODO is there a better method, i.e. directly export to WOFF?
-            buffer = io.BytesIO()
             ttf.saveXML(buffer)
             buffer.seek(0)
             woff = fontTools.ttLib.TTFont(flavor='woff')
@@ -934,7 +929,6 @@ class WordCloud(object):
 
         # Embed image, useful for debug purpose
         if embed_image:
-            image = self.to_image()
             data = io.BytesIO()
             image.save(data, format='JPEG')
             data = base64.b64encode(data.getbuffer()).decode('ascii')
@@ -956,9 +950,6 @@ class WordCloud(object):
             font = ImageFont.truetype(self.font_path, int(font_size * self.scale))
             (size_x, size_y), (offset_x, offset_y) = font.font.getsize(word)
             ascent, descent = font.getmetrics()
-
-            # Compute text bounding box
-            min_x = -offset_x
             max_x = size_x - offset_x
             max_y = ascent - offset_y
 
@@ -969,7 +960,6 @@ class WordCloud(object):
                 y += max_x - min_x
                 transform = 'translate({},{}) rotate(-90)'.format(x, y)
             else:
-                x += min_x
                 y += max_y
                 transform = 'translate({},{})'.format(x, y)
 
