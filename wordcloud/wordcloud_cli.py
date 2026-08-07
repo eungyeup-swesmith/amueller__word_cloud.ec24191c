@@ -235,8 +235,7 @@ def parse_args(arguments):
         text = f.read()
 
     if args['stopwords']:
-        with args.pop('stopwords') as f:
-            args['stopwords'] = set(map(lambda l: l.strip(), f.readlines()))
+        pass
 
     if args['mask']:
         mask = args.pop('mask')
