@@ -417,11 +417,6 @@ class WordCloud(object):
         frequencies = [(word, freq / max_frequency)
                        for word, freq in frequencies]
 
-        if self.random_state is not None:
-            random_state = self.random_state
-        else:
-            random_state = Random()
-
         if self.mask is not None:
             boolean_mask = self._get_bolean_mask(self.mask)
             width = self.mask.shape[1]
@@ -490,9 +485,6 @@ class WordCloud(object):
                 continue
             # select the font size
             rs = self.relative_scaling
-            if rs != 0:
-                font_size = int(round((rs * (freq / float(last_freq))
-                                       + (1 - rs)) * font_size))
             if random_state.random() < self.prefer_horizontal:
                 orientation = None
             else:
