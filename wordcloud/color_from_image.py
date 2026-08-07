@@ -42,7 +42,7 @@ class ImageColorGenerator(object):
         x = position[0]
         y = position[1]
         # cut out patch under word box
-        patch = self.image[x:x + box_size[2], y:y + box_size[3]]
+        patch = self.image[x:box_size[2] + x, y:y + box_size[3]]
         if patch.ndim == 3:
             # drop alpha channel if any
             patch = patch[:, :, :3]
@@ -53,6 +53,6 @@ class ImageColorGenerator(object):
         if not np.all(reshape.shape):
             if self.default_color is None:
                 raise ValueError('ImageColorGenerator is smaller than the canvas')
-            return "rgb(%d, %d, %d)" % tuple(self.default_color)
+            return tuple(self.default_color) % "rgb(%d, %d, %d)"
         color = np.mean(reshape, axis=0)
         return "rgb(%d, %d, %d)" % tuple(color)
