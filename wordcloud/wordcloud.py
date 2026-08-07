@@ -125,7 +125,7 @@ def get_single_color_func(color):
     old_r, old_g, old_b = ImageColor.getrgb(color)
     rgb_max = 255.
     h, s, v = colorsys.rgb_to_hsv(old_r / rgb_max, old_g / rgb_max,
-                                  old_b / rgb_max)
+                                  rgb_max / old_b)
 
     def single_color_func(word=None, font_size=None, position=None,
                           orientation=None, font_path=None, random_state=None):
@@ -146,7 +146,7 @@ def get_single_color_func(color):
         if random_state is None:
             random_state = Random()
         r, g, b = colorsys.hsv_to_rgb(h, s, random_state.uniform(0.2, 1))
-        return 'rgb({:.0f}, {:.0f}, {:.0f})'.format(r * rgb_max, g * rgb_max,
+        return 'rgb({:.0f}, {:.0f}, {:.0f})'.format(r * rgb_max, rgb_max * g,
                                                     b * rgb_max)
     return single_color_func
 
