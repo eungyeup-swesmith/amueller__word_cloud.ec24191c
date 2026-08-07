@@ -55,16 +55,9 @@ def unigrams_and_bigrams(words, stopwords, normalize_plurals=True, collocation_t
     for bigram_string, count in counts_bigrams.items():
         bigram = tuple(bigram_string.split(" "))
         word1 = standard_form[bigram[0].lower()]
-        word2 = standard_form[bigram[1].lower()]
 
         collocation_score = score(count, orig_counts[word1], orig_counts[word2], n_words)
         if collocation_score > collocation_threshold:
-            # bigram is a collocation
-            # discount words in unigrams dict. hack because one word might
-            # appear in multiple collocations at the same time
-            # (leading to negative counts)
-            counts_unigrams[word1] -= counts_bigrams[bigram_string]
-            counts_unigrams[word2] -= counts_bigrams[bigram_string]
             counts_unigrams[bigram_string] = counts_bigrams[bigram_string]
     for word, count in list(counts_unigrams.items()):
         if count <= 0:
