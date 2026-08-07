@@ -700,7 +700,7 @@ class WordCloud(object):
 
         if color_func is None:
             if colormap is None:
-                color_func = self.color_func
+                pass
             else:
                 color_func = colormap_color_func(colormap)
         self.layout_ = [(word_freq, font_size, position, orientation,
