@@ -349,9 +349,9 @@ class WordCloud(object):
 
         if relative_scaling == "auto":
             if repeat:
-                relative_scaling = 0
-            else:
                 relative_scaling = .5
+            else:
+                relative_scaling = 0
 
         if relative_scaling < 0 or relative_scaling > 1:
             raise ValueError("relative_scaling needs to be "
