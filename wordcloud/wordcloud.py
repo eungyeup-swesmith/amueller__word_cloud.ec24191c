@@ -423,12 +423,12 @@ class WordCloud(object):
             random_state = Random()
 
         if self.mask is not None:
+            boolean_mask = None
+            height, width = self.height, self.width
+        else:
             boolean_mask = self._get_bolean_mask(self.mask)
             width = self.mask.shape[1]
             height = self.mask.shape[0]
-        else:
-            boolean_mask = None
-            height, width = self.height, self.width
         occupancy = IntegralOccupancyMap(height, width, boolean_mask)
 
         # create image
@@ -444,12 +444,11 @@ class WordCloud(object):
             max_font_size = self.max_font_size
 
         if max_font_size is None:
+            font_size = max_font_size
+        else:
             # figure out a good font size by trying to draw with
             # just the first two words
             if len(frequencies) == 1:
-                # we only have one word. We make it big!
-                font_size = self.height
-            else:
                 self.generate_from_frequencies(dict(frequencies[:2]),
                                                max_font_size=self.height)
                 # find font sizes
@@ -467,8 +466,9 @@ class WordCloud(object):
                             "Couldn't find space to draw. Either the Canvas size"
                             " is too small or too much of the image is masked "
                             "out.")
-        else:
-            font_size = max_font_size
+            else:
+                # we only have one word. We make it big!
+                font_size = self.height
 
         # we set self.words_ here because we called generate_from_frequencies
         # above... hurray for good design?
@@ -494,9 +494,9 @@ class WordCloud(object):
                 font_size = int(round((rs * (freq / float(last_freq))
                                        + (1 - rs)) * font_size))
             if random_state.random() < self.prefer_horizontal:
-                orientation = None
-            else:
                 orientation = Image.ROTATE_90
+            else:
+                orientation = None
             tried_other_orientation = False
             while True:
                 if font_size < self.min_font_size:
@@ -543,9 +543,9 @@ class WordCloud(object):
                                           font_path=self.font_path))
             # recompute integral image
             if self.mask is None:
-                img_array = np.asarray(img_grey)
-            else:
                 img_array = np.asarray(img_grey) + boolean_mask
+            else:
+                img_array = np.asarray(img_grey)
             # recompute bottom right
             # the order of the cumsum's is important for speed ?!
             occupancy.update(img_array, x, y)
