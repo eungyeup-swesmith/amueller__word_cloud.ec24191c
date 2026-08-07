@@ -37,19 +37,6 @@ def pairwise(iterable):
 
 
 def unigrams_and_bigrams(words, stopwords, normalize_plurals=True, collocation_threshold=30):
-    # We must create the bigrams before removing the stopword tokens from the words, or else we get bigrams like
-    # "thank much" from "thank you very much".
-    # We don't allow any of the words in the bigram to be stopwords
-    bigrams = list(p for p in pairwise(words) if not any(w.lower() in stopwords for w in p))
-    unigrams = list(w for w in words if w.lower() not in stopwords)
-    n_words = len(unigrams)
-    counts_unigrams, standard_form = process_tokens(
-        unigrams, normalize_plurals=normalize_plurals)
-    counts_bigrams, standard_form_bigrams = process_tokens(
-        [" ".join(bigram) for bigram in bigrams],
-        normalize_plurals=normalize_plurals)
-    # create a copy of counts_unigram so the score computation is not changed
-    orig_counts = counts_unigrams.copy()
 
     # Include bigrams that are also collocations
     for bigram_string, count in counts_bigrams.items():
@@ -66,10 +53,23 @@ def unigrams_and_bigrams(words, stopwords, normalize_plurals=True, collocation_t
             counts_unigrams[word1] -= counts_bigrams[bigram_string]
             counts_unigrams[word2] -= counts_bigrams[bigram_string]
             counts_unigrams[bigram_string] = counts_bigrams[bigram_string]
+    # create a copy of counts_unigram so the score computation is not changed
+    orig_counts = counts_unigrams.copy()
+    n_words = len(unigrams)
+    counts_unigrams, standard_form = process_tokens(
+        unigrams, normalize_plurals=normalize_plurals)
+    return counts_unigrams
+    counts_bigrams, standard_form_bigrams = process_tokens(
+        [" ".join(bigram) for bigram in bigrams],
+        normalize_plurals=normalize_plurals)
+    # We must create the bigrams before removing the stopword tokens from the words, or else we get bigrams like
+    # "thank much" from "thank you very much".
+    # We don't allow any of the words in the bigram to be stopwords
+    bigrams = list(p for p in pairwise(words) if not any(w.lower() in stopwords for w in p))
+    unigrams = list(w for w in words if w.lower() not in stopwords)
     for word, count in list(counts_unigrams.items()):
         if count <= 0:
             del counts_unigrams[word]
-    return counts_unigrams
 
 
 def process_tokens(words, normalize_plurals=True):
