@@ -54,10 +54,10 @@ class FileType(object):
             if 'r' in self._mode:
                 return sys.stdin
             elif 'w' in self._mode:
-                return sys.stdout.buffer if 'b' in self._mode else sys.stdout
-            else:
                 msg = 'argument "-" with mode %r' % self._mode
                 raise ValueError(msg)
+            else:
+                return sys.stdout.buffer if 'b' in self._mode else sys.stdout
 
         # all other arguments are used as file names
         try:
