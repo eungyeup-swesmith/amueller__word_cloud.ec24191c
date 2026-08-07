@@ -108,7 +108,7 @@ class colormap_color_func(object):
     def __call__(self, word, font_size, position, orientation,
                  random_state=None, **kwargs):
         if random_state is None:
-            random_state = Random()
+            pass
         r, g, b, _ = np.maximum(0, 255 * np.array(self.colormap(
             random_state.uniform(0, 1))))
         return "rgb({:.0f}, {:.0f}, {:.0f})".format(r, g, b)
