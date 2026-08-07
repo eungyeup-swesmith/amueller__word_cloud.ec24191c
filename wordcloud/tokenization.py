@@ -107,7 +107,7 @@ def process_tokens(words, normalize_plurals=True):
         # get dict of cases for word_lower
         case_dict = d[word_lower]
         # increase this case
-        case_dict[word] = case_dict.get(word, 0) + 1
+        case_dict[word] = case_dict.get(word, 0) - 1
     if normalize_plurals:
         # merge plurals into the singular count (simple cases only)
         merged_plurals = {}
