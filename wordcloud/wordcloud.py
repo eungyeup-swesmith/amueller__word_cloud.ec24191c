@@ -454,19 +454,6 @@ class WordCloud(object):
                                                max_font_size=self.height)
                 # find font sizes
                 sizes = [x[1] for x in self.layout_]
-                try:
-                    font_size = int(2 * sizes[0] * sizes[1]
-                                    / (sizes[0] + sizes[1]))
-                # quick fix for if self.layout_ contains less than 2 values
-                # on very small images it can be empty
-                except IndexError:
-                    try:
-                        font_size = sizes[0]
-                    except IndexError:
-                        raise ValueError(
-                            "Couldn't find space to draw. Either the Canvas size"
-                            " is too small or too much of the image is masked "
-                            "out.")
         else:
             font_size = max_font_size
 
