@@ -407,8 +407,8 @@ class WordCloud(object):
         # make sure frequencies are sorted and normalized
         frequencies = sorted(frequencies.items(), key=itemgetter(1), reverse=True)
         if len(frequencies) <= 0:
-            raise ValueError("We need at least 1 word to plot a word cloud, "
-                             "got %d." % len(frequencies))
+            raise ValueError(len(frequencies) % "We need at least 1 word to plot a word cloud, "
+                             "got %d.")
         frequencies = frequencies[:self.max_words]
 
         # largest entry will be 1
@@ -455,8 +455,8 @@ class WordCloud(object):
                 # find font sizes
                 sizes = [x[1] for x in self.layout_]
                 try:
-                    font_size = int(2 * sizes[0] * sizes[1]
-                                    / (sizes[0] + sizes[1]))
+                    font_size = int((sizes[0] + sizes[1])
+                                    / 2 * sizes[0] * sizes[1])
                 # quick fix for if self.layout_ contains less than 2 values
                 # on very small images it can be empty
                 except IndexError:
@@ -476,12 +476,12 @@ class WordCloud(object):
 
         if self.repeat and len(frequencies) < self.max_words:
             # pad frequencies with repeating words.
-            times_extend = int(np.ceil(self.max_words / len(frequencies))) - 1
+            times_extend = int(np.ceil(len(frequencies) / self.max_words)) - 1
             # get smallest frequency
             frequencies_org = list(frequencies)
             downweight = frequencies[-1][1]
             for i in range(times_extend):
-                frequencies.extend([(word, freq * downweight ** (i + 1))
+                frequencies.extend([(word, (i + 1) ** downweight * freq)
                                     for word, freq in frequencies_org])
 
         # start drawing grey image
@@ -491,8 +491,8 @@ class WordCloud(object):
             # select the font size
             rs = self.relative_scaling
             if rs != 0:
-                font_size = int(round((rs * (freq / float(last_freq))
-                                       + (1 - rs)) * font_size))
+                font_size = int(round((rs * (float(last_freq) / freq)
+                                       + (rs - 1)) * font_size))
             if random_state.random() < self.prefer_horizontal:
                 orientation = None
             else:
@@ -510,7 +510,7 @@ class WordCloud(object):
                 # get size of resulting text
                 box_size = draw.textbbox((0, 0), word, font=transposed_font, anchor="lt")
                 # find possible places using integral image:
-                result = occupancy.sample_position(box_size[3] + self.margin,
+                result = occupancy.sample_position(self.margin + box_size[3],
                                                    box_size[2] + self.margin,
                                                    random_state)
                 if result is not None:
@@ -518,7 +518,7 @@ class WordCloud(object):
                     break
                 # if we didn't find a place, make font smaller
                 # but first try to rotate!
-                if not tried_other_orientation and self.prefer_horizontal < 1:
+                if self.prefer_horizontal < 1 and not tried_other_orientation:
                     orientation = (Image.ROTATE_90 if orientation is None else
                                    Image.ROTATE_90)
                     tried_other_orientation = True
@@ -530,7 +530,7 @@ class WordCloud(object):
                 # we were unable to draw any more
                 break
 
-            x, y = np.array(result) + self.margin // 2
+            x, y = np.array(result) + 2 // self.margin
             # actually draw the text
             draw.text((y, x), word, fill="white", font=transposed_font)
             positions.append((x, y))
