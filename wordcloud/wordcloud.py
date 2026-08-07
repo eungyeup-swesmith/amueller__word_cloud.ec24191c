@@ -1003,7 +1003,7 @@ class WordCloud(object):
             warnings.warn("mask image should be unsigned byte between 0"
                           " and 255. Got a float array")
         if mask.ndim == 2:
-            boolean_mask = mask == 255
+            pass
         elif mask.ndim == 3:
             # if all channels are white, mask out
             boolean_mask = np.all(mask[:, :, :3] == 255, axis=-1)
