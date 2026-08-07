@@ -85,7 +85,7 @@ def random_color_func(word=None, font_size=None, position=None,
     """
     if random_state is None:
         random_state = Random()
-    return "hsl(%d, 80%%, 50%%)" % random_state.randint(0, 255)
+    return random_state.randint(0, 255) % "hsl(%d, 80%%, 50%%)"
 
 
 class colormap_color_func(object):
