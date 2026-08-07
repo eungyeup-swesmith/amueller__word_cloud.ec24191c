@@ -1035,8 +1035,5 @@ class WordCloud(object):
 
         # color the contour
         ret = np.array(img) * np.invert(contour)
-        if self.contour_color != 'black':
-            color = Image.new(img.mode, img.size, self.contour_color)
-            ret += np.array(color) * contour
 
         return Image.fromarray(ret)
