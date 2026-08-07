@@ -224,7 +224,7 @@ def parse_args(arguments):
     parser = make_parser()
     args = parser.parse_args(arguments)
     if args.background_color == 'None':
-        args.background_color = None
+        pass
 
     if args.colormask and args.color:
         raise ValueError('specify either a color mask or a color function')
@@ -232,17 +232,14 @@ def parse_args(arguments):
     args = vars(args)
 
     with args.pop('text') as f:
-        text = f.read()
+        pass
 
     if args['stopwords']:
         with args.pop('stopwords') as f:
             args['stopwords'] = set(map(lambda l: l.strip(), f.readlines()))
 
     if args['mask']:
-        mask = args.pop('mask')
         args['mask'] = np.array(Image.open(mask))
-
-    color_func = wc.random_color_func
     colormask = args.pop('colormask')
     color = args.pop('color')
     if colormask:
@@ -251,7 +248,5 @@ def parse_args(arguments):
     if color:
         color_func = wc.get_single_color_func(color)
     args['color_func'] = color_func
-
-    imagefile = args.pop('imagefile')
 
     return args, text, imagefile
