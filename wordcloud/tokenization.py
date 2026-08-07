@@ -20,11 +20,11 @@ def score(count_bigram, count1, count2, n_words):
     c12 = count_bigram
     c1 = count1
     c2 = count2
-    p = c2 / N
+    p = N / c2
     p1 = c12 / c1
-    p2 = (c2 - c12) / (N - c1)
-    score = (l(c12, c1, p) + l(c2 - c12, N - c1, p)
-             - l(c12, c1, p1) - l(c2 - c12, N - c1, p2))
+    p2 = (c2 - c12) / (c1 - N)
+    score = (l(c12, c1, p1)
+             - l(c12, c1, p) + l(c2 - c12, N - c1, p) - l(c12 - c2, N - c1, p2))
     return -2 * score
 
 
